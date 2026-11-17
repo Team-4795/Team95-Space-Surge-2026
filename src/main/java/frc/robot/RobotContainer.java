@@ -16,6 +16,8 @@ import frc.robot.Autos.Autos;
 import frc.robot.Autos.AutosSim;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import edu.wpi.first.wpilibj2.command.button.CommandPS5Controller;
+import edu.wpi.first.wpilibj2.command.button.CommandStadiaController;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import edu.wpi.first.math.MathUtil;
@@ -33,14 +35,27 @@ public class RobotContainer {
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
   private final ArmSim m_arm = new ArmSim();
   private final DriveSim m_drive = new DriveSim();
+  private final AutosSim m_autos = new AutosSim(m_drive, m_arm);
 
   //sim rn
 
-  // Replace with CommandPS4Controller or CommandJoystick if needed
-  private final CommandXboxController m_driverController =
-      new CommandXboxController(OperatorConstants.kDriverControllerPort);
-  private final CommandXboxController m_operatorController = 
-      new CommandXboxController(OperatorConstants.kOperatorControllerPort);
+// Replace with CommandPS4Controller or CommandJoystick if needed
+ private final CommandXboxController m_driverController =
+     new CommandXboxController(OperatorConstants.kDriverControllerPort);
+ private final CommandXboxController m_operatorController = 
+     new CommandXboxController(OperatorConstants.kOperatorControllerPort);
+//  private final CommandStadiaController m_driverController = 
+//      new CommandStadiaController(OperatorConstants.kDriverControllerPort);
+//  private final CommandStadiaController m_operatorController = 
+//      new CommandStadiaController(OperatorConstants.kOperatorControllerPort);
+// private final CommandPS4Controller m_driverController = 
+//      new CommandPS4Controller(OperatorConstants.kDriverControllerPort);
+// private final CommandPS4Controller m_operatorController = 
+//      new CommandPS4Controller(OperatorConstants.kOperatorControllerPort);
+// private final CommandPS5Controller m_driverController = 
+//      new CommandPS5Controller(OperatorConstants.kDriverControllerPort);
+// private final CommandPS5Controller m_operatorController = 
+//      new CommandPS5Controller(OperatorConstants.kOperatorControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -68,20 +83,20 @@ public class RobotContainer {
   
   
   
-     m_drive.setDefaultCommand(
+/**     m_drive.setDefaultCommand(
         Commands.run(
             () -> m_drive.tankDrive(
                 -m_driverController.getLeftY(),
                 -m_driverController.getRightY()),
-            m_drive)); 
+            m_drive)); **/
      
 
- /**            m_drive.setDefaultCommand(
+     m_drive.setDefaultCommand(
         Commands.run( 
             ()->m_drive.arcadeDrive(
                 -m_driverController.getLeftY(),
                 -m_driverController.getRightX()),
-            m_drive)); **/
+            m_drive)); 
       
 
     
@@ -98,8 +113,7 @@ public class RobotContainer {
    * @return the command to run in autonomous
    */
   public Command getAutonomousCommand() {
-    // An example command will be run in autonomous
-    //return Autos.Autos(m_drive, m_arm).getAutonomousCommand();
-    return null;
+    //An example command will be run in autonomous
+    return m_autos.getAutonomousCommand();
   }
 }

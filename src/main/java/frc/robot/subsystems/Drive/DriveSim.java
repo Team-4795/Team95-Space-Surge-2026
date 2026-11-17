@@ -34,4 +34,9 @@ public class DriveSim extends SubsystemBase {
         Logger.recordOutput( "Drive/Pose", drive.getPose());
         Logger.recordOutput("Drive/Current",drive.getCurrentDrawAmps());
     }
+
+    public Object getHeading(int i) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getHeading'");
+    }
 }
