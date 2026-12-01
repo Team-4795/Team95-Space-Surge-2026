@@ -2,56 +2,54 @@ package frc.robot.Autos;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
+import frc.robot.subsystems.Arm.Arm;
 import frc.robot.subsystems.Arm.ArmSim;
+import frc.robot.subsystems.Drive.Drive;
 import frc.robot.subsystems.Drive.DriveSim;
 
 public final class Autos
 {
-    private final DriveSim m_drive;
-    private final ArmSim m_arm;
+    private final Drive m_drive;
+    private final Arm m_arm;
 
-    public Autos(DriveSim drive, ArmSim arm)
+    public Autos(Drive m_drive2, Arm m_arm2)
     {
-        m_drive = drive;
-        m_arm = arm;
+        m_drive = m_drive2;
+        m_arm = m_arm2;
     }
 
     public Command getAutonomousCommand()
     {
         return Commands.sequence(
-            Commands.runOnce(() -> m_arm.setArmSpeed(1), m_arm),
-            Commands.waitSeconds(2),
-            Commands.runOnce(() -> m_arm.setArmSpeed(-1), m_arm),
-            Commands.waitSeconds(2),
+            Commands.runOnce(() -> m_arm.setArmSpeed(.6), m_arm),
+            Commands.waitSeconds(.75),
+            Commands.runOnce(() -> m_arm.setArmSpeed(-.6), m_arm),
+            Commands.waitSeconds(.75),
             Commands.runOnce(() -> m_arm.setArmSpeed(0), m_arm),
-            Commands.runOnce(()-> m_drive.tankDrive(9, -9), m_drive),
-            Commands.waitSeconds(0.5),
-            Commands.runOnce(() -> m_drive.tankDrive(9, 9), m_drive),
-            Commands.waitSeconds(5),
-            Commands.runOnce(() -> m_drive.tankDrive(-1, -1), m_drive),
-            Commands.waitSeconds(0.1),
-            Commands.runOnce(() -> m_drive.tankDrive(9, -9), m_drive),
-            Commands.waitSeconds(0.5),
-            Commands.runOnce(()->m_drive.tankDrive(9, 9), m_drive),
-            Commands.waitSeconds(5),
-            Commands.runOnce(() -> m_drive.tankDrive(0, 0), m_drive),
-            Commands.waitSeconds(2),
-            Commands.runOnce(() -> m_drive.tankDrive(-9,-9), m_drive),
-            Commands.waitSeconds(5),
-            Commands.runOnce(() -> m_drive.tankDrive(9,-9), m_drive),
-            Commands.waitSeconds(0.5),
-            Commands.runOnce(() -> m_drive.tankDrive(9,9), m_drive),
-            Commands.waitSeconds(5),
-            Commands.runOnce(() -> m_drive.tankDrive(9, -9), m_drive),
-            Commands.waitSeconds(0.5),
-            Commands.runOnce(() -> m_drive.tankDrive(1, 1), m_drive),
-            Commands.waitSeconds(0.5),
-            Commands.runOnce(()-> m_drive.tankDrive(0,0), m_drive),
-            Commands.waitSeconds(5),
-            Commands.runOnce(()-> m_arm.setArmSpeed(1), m_arm),
-            Commands.waitSeconds(2),
-            Commands.runOnce(()-> m_arm.setArmSpeed(-1), m_arm),
-            Commands.waitSeconds(2)
+            Commands.race(
+                Commands.run(() -> m_drive.tankDrive(1, -1), m_drive),
+                Commands.waitSeconds(0.5)
+            ),
+            Commands.race(
+                Commands.run(() -> m_drive.tankDrive(1, 1), m_drive),
+                Commands.waitSeconds(5)
+            ),
+            Commands.race(
+                Commands.run(() -> m_drive.tankDrive(-1, -1), m_drive),
+                Commands.waitSeconds(0.1)
+            ),
+            Commands.race(
+                Commands.run(() -> m_drive.tankDrive(1, -1), m_drive),
+            Commands.waitSeconds(0.5)
+            ),
+            Commands.race(
+                Commands.run(()->m_drive.tankDrive(1, 1), m_drive),
+                Commands.waitSeconds(5)
+            ),
+            Commands.race(
+                  Commands.run(() -> m_drive.tankDrive(0, 0), m_drive),
+                Commands.waitSeconds(2)
+            )
         );
     }
 

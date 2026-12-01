@@ -33,9 +33,9 @@ import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   private final ExampleSubsystem m_exampleSubsystem = new ExampleSubsystem();
-  private final ArmSim m_arm = new ArmSim();
-  private final DriveSim m_drive = new DriveSim();
-  private final AutosSim m_autos = new AutosSim(m_drive, m_arm);
+  private final Arm m_arm = new Arm();
+  private final Drive m_drive = new Drive();
+  private final Autos m_autos = new Autos(m_drive, m_arm);
 
   //sim rn
 
@@ -78,8 +78,8 @@ public class RobotContainer {
   
     m_arm.setDefaultCommand(Commands.run(() -> m_arm.setArmSpeed(0), m_arm));
     
-    m_operatorController.rightTrigger().whileTrue(Commands.run(() -> m_arm.setArmSpeed(9), m_arm));
-    m_operatorController.leftTrigger().whileTrue(Commands.run(() -> m_arm.setArmSpeed(-9), m_arm));
+    m_driverController.rightTrigger().whileTrue(Commands.run(() -> m_arm.setArmSpeed(.6), m_arm));
+    m_driverController.leftTrigger().whileTrue(Commands.run(() -> m_arm.setArmSpeed(-.6), m_arm));
   
   
   
@@ -94,8 +94,8 @@ public class RobotContainer {
      m_drive.setDefaultCommand(
         Commands.run( 
             ()->m_drive.arcadeDrive(
-                -m_driverController.getLeftY(),
-                -m_driverController.getRightX()),
+                Math.pow(-m_driverController.getLeftY(), 3),
+                Math.pow(-m_driverController.getRightX(),3)),
             m_drive)); 
       
 
